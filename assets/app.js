@@ -283,6 +283,9 @@ async function boot() {
   state.truth = truth;
   $("#dataset").textContent = `${state.source.length} old records · ${state.target.length} new records · synthetic demo`;
   runMatch();
+  // Open on a pair the matcher was unsure about: it is the part of the tool worth looking at.
+  const firstReview = state.result.pairs.find((p) => p.status === "review") || state.result.pairs[0];
+  state.selected = firstReview ? firstReview.sourceId : null;
   render();
 
   $("#tabs").addEventListener("click", (e) => {
